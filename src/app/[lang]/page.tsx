@@ -4,7 +4,7 @@ import { HomeBelowFold } from "@/components/HomeBelowFold.hybrid";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { fetchApiData, API_ENDPOINTS, normalizeLanguage, fetchFAQ, type HeroData } from "@/lib/api";
-import { generateFAQSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
+import { generateFAQSchema, generateBreadcrumbSchema, generateSocialMediaServiceSchema } from "@/lib/structured-data";
 import { SITE_URL, absoluteUrl, hreflangAlternates, publicLocalePathSegment } from "@/lib/site-url";
 
 export const revalidate = 3600;
@@ -53,39 +53,41 @@ export async function generateMetadata({
   const title =
     hero?.metaTitle ||
     (lang === "ge"
-      ? "don-webdesign – Premium Webdesign Agentur | Websites & Entwicklung"
-      : "don-webdesign – Premium Web Design Agency | Save 70% on Development");
+      ? "don-social — Social Media Agentur | Instagram, TikTok & LinkedIn wachsen"
+      : "don-social — Social Media Management Agency | Instagram, TikTok & LinkedIn");
   const description =
     hero?.metaDescription ||
     (lang === "ge"
-      ? "Sparen Sie 70% bei der Webentwicklung mit premium Webdesign Services. Moderne Websites, die konvertieren. Native Qualität, garantierte Zufriedenheit."
-      : "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction.");
+      ? "Full-Service Social Media Management: Inhalte, Community, Analytics – alles für Sie erledigt. Wachsen Sie auf Instagram, TikTok & LinkedIn."
+      : "Full-service social media management: content creation, community management, analytics & paid ads — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn.");
   const keywordsFromHero = hero?.metaKeywords
     ? hero.metaKeywords.split(",").map((k: string) => k.trim())
     : null;
   const defaultDeKeywords = [
-    "Webdesign Agentur",
-    "Webentwicklung",
-    "Premium Websites",
-    "Website Design",
-    "Moderne Webdesign",
-    "Responsive Design",
-    "E-Commerce Website",
-    "Custom Web Entwicklung",
-    "UI/UX Design",
-    "Website Redesign",
+    "Social Media Agentur",
+    "Instagram wachsen",
+    "TikTok Management",
+    "LinkedIn Marketing",
+    "Social Media Management",
+    "Content Erstellung",
+    "Community Management",
+    "Social Media Strategie",
+    "Markenaufbau",
+    "Follower wachsen",
+    "don-social",
   ];
   const defaultEnKeywords = [
-    "web design agency",
-    "web development",
-    "premium websites",
-    "website design services",
-    "modern web design",
-    "responsive design",
-    "ecommerce website",
-    "custom web development",
-    "UI/UX design",
-    "website redesign",
+    "social media management",
+    "social media agency",
+    "grow social media accounts",
+    "instagram growth",
+    "tiktok management",
+    "linkedin marketing",
+    "content creation",
+    "community management",
+    "social media strategy",
+    "follower growth",
+    "don-social",
   ];
   const keywords = keywordsFromHero ?? (lang === "ge" ? defaultDeKeywords : defaultEnKeywords);
   const pathSeg = publicLocalePathSegment(lang);
@@ -105,7 +107,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       type: "website",
-      siteName: "don-webdesign",
+      siteName: "don-social",
       locale: lang === "ge" ? "de_DE" : "en_US",
       alternateLocale: lang === "ge" ? "en_US" : "de_DE",
       images: [
@@ -113,7 +115,7 @@ export async function generateMetadata({
           url: absoluteUrl("/opengraph-image"),
           width: 1200,
           height: 630,
-          alt: lang === "ge" ? "don-webdesign — Premium Webdesign Agentur" : "don-webdesign — Premium Web Design Services",
+          alt: lang === "ge" ? "don-social — Social Media Agentur | Instagram, TikTok & LinkedIn" : "don-social — Social Media Management Agency | Instagram, TikTok & LinkedIn",
         },
       ],
     },
@@ -139,16 +141,11 @@ const pageJsonLd = (baseUrl: string) => ({
   en: {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "don-webdesign — Premium Web Design Services",
-    provider: { "@type": "Organization", name: "don-webdesign" },
+    name: "don-social — Social Media Management Services",
+    provider: { "@type": "Organization", name: "don-social", url: baseUrl },
     description:
-      "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction.",
-    areaServed: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+      "Full-service social media management: content creation, community management, analytics & paid ads — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn.",
+    areaServed: { "@type": "Place", name: "Worldwide" },
     availableLanguage: ["English", "German"],
     url: `${baseUrl}/en`,
     inLanguage: "en-US",
@@ -156,16 +153,11 @@ const pageJsonLd = (baseUrl: string) => ({
   ge: {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "don-webdesign — Premium Webdesign Services",
-    provider: { "@type": "Organization", name: "don-webdesign" },
+    name: "don-social — Social Media Management Services",
+    provider: { "@type": "Organization", name: "don-social", url: baseUrl },
     description:
-      "Sparen Sie 70% bei der Webentwicklung mit premium Webdesign Services. Moderne Websites, die konvertieren. Native Qualität, garantierte Zufriedenheit.",
-    areaServed: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Austria" },
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+      "Full-Service Social Media Management: Inhalte, Community, Analytics – alles für Sie erledigt. Wachsen Sie auf Instagram, TikTok & LinkedIn.",
+    areaServed: { "@type": "Place", name: "Worldwide" },
     availableLanguage: ["Deutsch", "Englisch"],
     url: `${baseUrl}/de`,
     inLanguage: "de-DE",
@@ -213,6 +205,8 @@ export default async function HomeLangPage({
     { label: lang === 'ge' ? 'Startseite' : 'Home', href: `/${lang}` },
   ]);
 
+  const socialMediaSchema = generateSocialMediaServiceSchema();
+
   return (
     <div className="min-h-screen bg-background">
       <script
@@ -229,6 +223,10 @@ export default async function HomeLangPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(socialMediaSchema) }}
+      />
       <Navbar />
       <main id="main-content" className="overflow-x-hidden">
         <Hero initialData={initialHero} />

@@ -15,14 +15,14 @@ export const ValueProposition = () => {
   
   return (
     <motion.section 
-      className="relative py-8 sm:py-10 md:py-12 lg:py-14 bg-[hsl(250,50%,12%)] z-10"
+      className="relative py-8 sm:py-10 md:py-12 lg:py-14 bg-[hsl(230,30%,10%)] z-10"
       initial={{ opacity: 0, y: 150 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }}
     >
       {/* Top border gradient */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[hsl(270,80%,65%)] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent" />
       
       <div className={`container mx-auto ${SPACING.container}`}>
         <motion.div 
@@ -42,7 +42,7 @@ export const ValueProposition = () => {
           {values.map((value, index) => (
             <motion.div 
               key={index}
-              className="group relative p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-[hsl(270,80%,65%)]/50 hover:shadow-[0_20px_60px_-15px_hsl(270,80%,65%/0.4)] transition-all duration-500 hover:-translate-y-3"
+              className="group relative p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 hover:shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.4)] transition-all duration-500 hover:-translate-y-3"
               initial={{ opacity: 0, y: 80, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -53,10 +53,10 @@ export const ValueProposition = () => {
               }}
             >
               {/* Shine effect on hover */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[hsl(270,80%,65%)]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
               <div className="relative">
-                <div className="mb-6 inline-flex p-4 rounded-xl bg-[hsl(270,80%,65%)]/20 text-[hsl(270,80%,85%)] group-hover:bg-[hsl(270,80%,65%)] group-hover:text-white group-hover:scale-110 transition-all duration-500 shadow-[0_8px_20px_-8px_hsl(270,80%,65%/0.3)]">
+                <div className="mb-6 inline-flex p-4 rounded-xl bg-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 transition-all duration-500 shadow-[0_8px_20px_-8px_hsl(var(--primary)/0.3)]">
                   <value.icon className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[hsl(270,80%,75%)] transition-colors duration-300">

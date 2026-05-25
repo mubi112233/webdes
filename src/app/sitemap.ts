@@ -18,13 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${base}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-      alternates: { languages: { en: `${base}/en`, de: `${base}/de`, "x-default": `${base}/en` } },
-    },
-    {
       url: `${base}/en`,
       lastModified: now,
       changeFrequency: "weekly",

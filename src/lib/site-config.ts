@@ -17,11 +17,11 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: "don-webdesign",
+  brandName: "don-social",
   brandMarkText: "D",
   defaultLocale: "en",
   apiBase: process.env.NEXT_PUBLIC_API_BASE || "https://api.don-va.com",
-  tenantId: process.env.NEXT_PUBLIC_TENANT_ID || "webdesign",
+  tenantId: process.env.NEXT_PUBLIC_TENANT_ID || "Social_media_Account_mangement",
   routes: {
     bookMeeting: "/book-meeting",
     contact: "/contact",
