@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "don-webdesign - Premium Web Design Services",
-    short_name: "don-webdesign",
-    description: "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction.",
+    name: "LuxVA - Grow Your Social Media Accounts",
+    short_name: "LuxVA",
+    description: "Full-service social media management: content, community, analytics — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn.",
     start_url: "/",
     display: "standalone",
-    background_color: "#3D2817",
-    theme_color: "#FFBC42",
+    background_color: "#0d0f1a",
+    theme_color: "#7c3aed",
     icons: [
       {
         src: "/favicon.ico",
@@ -29,7 +29,7 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "portrait",
     scope: "/",
     lang: "en",
-    categories: ["design", "business", "productivity", "web"],
+    categories: ["social", "marketing", "business", "productivity"],
   };
 }
 

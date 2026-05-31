@@ -59,17 +59,17 @@ export interface DesignTokens {
 // Default Design Tokens
 export const defaultDesignTokens: DesignTokens = {
   colors: {
-    primary: 'hsl(220, 100%, 50%)', // Blue
-    secondary: 'hsl(220, 15%, 96%)', // Lighter Blue
-    accent: 'hsl(220, 100%, 50%)', // Bright Blue
+    primary: 'hsl(265, 80%, 55%)', // Vibrant Purple
+    secondary: 'hsl(230, 25%, 96%)', // Light blue-grey
+    accent: 'hsl(265, 80%, 55%)', // Purple accent
     background: 'hsl(var(--background))',
     foreground: 'hsl(var(--foreground))',
     muted: 'hsl(var(--muted-foreground))',
     border: 'hsl(var(--border))',
     card: 'hsl(var(--card))',
-    gold: 'hsl(220, 100%, 50%)',
-    goldLight: 'hsl(220, 100%, 60%)',
-    goldDark: 'hsl(220, 100%, 40%)',
+    gold: 'hsl(265, 80%, 55%)',
+    goldLight: 'hsl(265, 80%, 65%)',
+    goldDark: 'hsl(265, 80%, 45%)',
   },
   spacing: {
     xs: '0.25rem',
@@ -116,31 +116,31 @@ export const defaultDesignTokens: DesignTokens = {
 
 // Alternative Color Schemes for Different Sites
 export const colorSchemes = {
-  // Blue Theme (Current - matching frontend)
+  // Purple+Blue Theme (Current - matching social media)
   gold: {
     ...defaultDesignTokens,
     colors: {
       ...defaultDesignTokens.colors,
-      primary: 'hsl(220, 100%, 50%)',
-      secondary: 'hsl(220, 15%, 96%)',
-      accent: 'hsl(220, 100%, 50%)',
-      gold: 'hsl(220, 100%, 50%)',
-      goldLight: 'hsl(220, 100%, 60%)',
-      goldDark: 'hsl(220, 100%, 40%)',
+      primary: 'hsl(265, 80%, 55%)',
+      secondary: 'hsl(230, 25%, 96%)',
+      accent: 'hsl(265, 80%, 55%)',
+      gold: 'hsl(265, 80%, 55%)',
+      goldLight: 'hsl(265, 80%, 65%)',
+      goldDark: 'hsl(265, 80%, 45%)',
     },
   },
   
-  // Blue Theme (Legacy)
+  // Blue Theme
   blue: {
     ...defaultDesignTokens,
     colors: {
       ...defaultDesignTokens.colors,
-      primary: 'hsl(220, 100%, 50%)', // Bright blue for highlights
+      primary: 'hsl(220, 85%, 60%)',
       secondary: 'hsl(220, 15%, 96%)',
-      accent: 'hsl(220, 100%, 50%)', // Blue accent for highlights
-      gold: 'hsl(220, 100%, 50%)', // Blue for highlights
-      goldLight: 'hsl(220, 100%, 60%)', // Lighter blue
-      goldDark: 'hsl(220, 100%, 40%)', // Darker blue
+      accent: 'hsl(220, 85%, 60%)',
+      gold: 'hsl(220, 85%, 60%)',
+      goldLight: 'hsl(220, 85%, 70%)',
+      goldDark: 'hsl(220, 85%, 50%)',
     },
   },
   

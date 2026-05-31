@@ -4,6 +4,8 @@ import { absoluteUrl, hreflangAlternates, publicLocalePathSegment } from "@/lib/
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import { fetchApiData, API_ENDPOINTS, normalizeLanguage } from "@/lib/api";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: {
@@ -16,36 +18,19 @@ export async function generateMetadata({
 
   const isDe = seg === "de";
   const title = isDe
-    ? "Webdesign Blog — Tipps & Best Practices | don-webdesign"
-    : "Web Design Blog — Tips & Best Practices | don-webdesign";
+    ? "Social Media Blog — Tipps & Strategien | don-social"
+    : "Social Media Blog — Tips & Growth Strategies | don-social";
   const description = isDe
-    ? "Einblicke, Tipps und Best Practices zu Webdesign, Webentwicklung und Conversion-Optimierung — auf Deutsch."
-    : "Insights, tips, and best practices for web design, web development, and conversion optimization.";
+    ? "Einblicke, Tipps und Strategien zu Social Media Management, Instagram-Wachstum, TikTok und LinkedIn-Marketing — auf Deutsch."
+    : "Insights, tips, and growth strategies for social media management, Instagram, TikTok, and LinkedIn marketing.";
 
   return {
     title,
     description,
     keywords: isDe
-      ? [
-          "Webdesign Blog",
-          "Webentwicklung Tipps",
-          "Website Design deutsch",
-          "UX Design",
-          "don-webdesign",
-          "Webdesign Agentur Blog",
-        ]
-      : [
-          "web design blog",
-          "web development tips",
-          "website design insights",
-          "UX design",
-          "don-webdesign",
-          "web agency blog",
-        ],
-    alternates: {
-      canonical,
-      languages,
-    },
+      ? ["Social Media Blog", "Instagram Tipps", "TikTok Strategie", "LinkedIn Marketing", "Social Media Agentur Blog", "don-social"]
+      : ["social media blog", "instagram growth tips", "tiktok strategy", "linkedin marketing", "social media agency blog", "don-social"],
+    alternates: { canonical, languages },
     openGraph: {
       title,
       description,
@@ -53,14 +38,14 @@ export async function generateMetadata({
       type: "website",
       locale: isDe ? "de_DE" : "en_US",
       alternateLocale: isDe ? "en_US" : "de_DE",
-      siteName: "don-webdesign",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "don-webdesign Design Blog" }],
+      siteName: "don-social",
+      images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: "don-social — Social Media Blog" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-image.jpg")],
+      images: [absoluteUrl("/opengraph-image")],
     },
     robots: { index: true, follow: true },
   };

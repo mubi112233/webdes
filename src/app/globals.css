@@ -10,70 +10,70 @@
 
 @layer base {
   :root {
-    /* Yellow/Orange + White Theme */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    /* SMM Agency Purple + Blue Theme (Light, polished) */
+    --background: 228 33% 99%;
+    --foreground: 233 25% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 233 20% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover-foreground: 233 20% 12%;
 
-    --primary: 40 100% 50%; /* Amber */
+    --primary: 265 80% 55%; /* vibrant purple */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 48 100% 97%; /* Warm very light */
-    --secondary-foreground: 24 30% 15%;
+    --secondary: 230 25% 96%;
+    --secondary-foreground: 233 20% 12%;
 
-    --muted: 48 40% 96%;
-    --muted-foreground: 24 20% 40%;
+    --muted: 228 30% 97%;
+    --muted-foreground: 228 10% 38%;
 
-    --accent: 45 100% 52%; /* Yellow/Gold */
-    --accent-foreground: 24 30% 15%;
+    --accent: 265 80% 55%; /* purple accent */
+    --accent-foreground: 0 0% 100%;
 
-    --hover: 48 70% 92%;
-    --hover-foreground: 24 30% 15%;
+    --hover: 228 24% 93%;
+    --hover-foreground: 233 25% 12%;
 
-    --destructive: 8 84% 60%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 40 100% 50%;
+    --border: 228 20% 86%;
+    --input: 228 20% 86%;
+    --ring: 265 80% 55%;
 
     --radius: 0.5rem;
 
     /* Custom tokens */
-    --gold: 45 100% 50%;
-    --gold-dark: 40 95% 45%;
-    --gold-light: 50 100% 60%;
-    --brand-blue: 30 100% 45%; /* Repurposed as Orange */
+    --gold: 265 80% 55%;      /* repurposed as purple */
+    --gold-dark: 265 80% 45%;
+    --gold-light: 265 80% 65%;
+    --brand-blue: 220 85% 60%; /* deep blue for gradients and accents */
     
     /* Gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(50 100% 60%) 0%, hsl(30 100% 45%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(50 100% 97%) 0%, hsl(48 80% 94%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(265 80% 50%) 0%, hsl(var(--brand-blue)) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(230 30% 12%) 0%, hsl(230 30% 18%) 100%);
     
     /* Shadows */
-    --shadow-gold: 0 10px 40px -10px hsl(45 100% 50% / 0.3);
-    --shadow-gold-lg: 0 25px 80px -20px hsl(45 100% 50% / 0.4);
-    --shadow-gold-xl: 0 20px 60px -12px hsl(45 100% 50% / 0.5);
-    --shadow-elegant: 0 20px 60px -15px hsl(30 60% 40% / 0.25);
-    --shadow-brutal: 8px 8px 0px hsl(45 100% 50%);
+    --shadow-gold: 0 10px 40px -10px hsl(265 80% 55% / 0.5);
+    --shadow-gold-lg: 0 25px 80px -20px hsl(265 80% 55% / 0.6);
+    --shadow-gold-xl: 0 20px 60px -12px hsl(265 80% 55% / 0.5);
+    --shadow-elegant: 0 20px 60px -15px hsl(230 30% 20% / 0.3);
+    --shadow-brutal: 8px 8px 0px hsl(265 80% 55%);
 
     /* Transitions */
     --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    --sidebar-background: 48 100% 97%;
-    --sidebar-foreground: 24 30% 15%;
-    --sidebar-primary: 40 100% 50%;
+    --sidebar-background: 232 25% 97%;
+    --sidebar-foreground: 233 20% 12%;
+    --sidebar-primary: 265 80% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 48 80% 94%;
-    --sidebar-accent-foreground: 24 30% 15%;
-    --sidebar-border: 42 25% 85%;
-    --sidebar-ring: 40 100% 50%;
+    --sidebar-accent: 230 25% 95%;
+    --sidebar-accent-foreground: 233 20% 12%;
+    --sidebar-border: 230 20% 88%;
+    --sidebar-ring: 265 80% 55%;
 
     /* Typographic + layout tokens */
     --heading-color: 0 0% 0%;
@@ -82,53 +82,49 @@
   }
 
   .dark {
-    /* Warm Orange/Yellow Dark Mode */
-    --background: 30 76% 18%;
-    --foreground: 0 0% 98%;
+    /* SMM Agency Purple + Blue Theme (Dark) */
+    --background: 230 30% 10%; /* deep blue */
+    --foreground: 0 0% 100%;
 
-    --card: 30 72% 20%;
-    --card-foreground: 0 0% 98%;
+    --card: 230 30% 14%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 30 72% 20%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 230 30% 14%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 45 100% 55%;
-    --primary-foreground: 30 85% 10%;
+    --primary: 265 80% 65%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 50% 24%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 230 25% 16%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 30 50% 24%;
-    --muted-foreground: 45 60% 85%;
+    --muted: 230 25% 16%;
+    --muted-foreground: 230 10% 70%;
 
-    --accent: 45 100% 55%;
-    --accent-foreground: 30 85% 10%;
+    --accent: 265 80% 65%;
+    --accent-foreground: 0 0% 100%;
 
-    --hover: 30 54% 28%;
-    --hover-foreground: 0 0% 98%;
+    --hover: 230 25% 20%;
+    --hover-foreground: 0 0% 100%;
 
-    --destructive: 8 84% 60%;
+    --destructive: 350 84% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 35% 34%;
-    --input: 30 35% 34%;
-    --ring: 45 100% 55%;
+    --border: 230 20% 26%;
+    --input: 230 20% 26%;
+    --ring: 265 80% 65%;
     
-    --sidebar-background: 28 64% 20%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 45 100% 55%;
-    --sidebar-primary-foreground: 30 85% 10%;
-    --sidebar-accent: 30 50% 24%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 30 35% 34%;
-    --sidebar-ring: 45 100% 55%;
+    --sidebar-background: 230 30% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 265 80% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 25% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 20% 26%;
+    --sidebar-ring: 265 80% 65%;
 
-    --heading-color: 0 0% 98%;
-    --brand-blue: 35 100% 65%;
-    --gold: 45 100% 60%;
-
-    /* Warm gradient for dark backgrounds */
-    --gradient-dark: linear-gradient(180deg, hsl(30 74% 20%) 0%, hsl(28 64% 24%) 50%, hsl(35 72% 22%) 100%);
+    --heading-color: 0 0% 100%;
+    --brand-blue: 220 90% 65%;
   }
 }
 
@@ -172,12 +168,12 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--gold));
+    background: hsl(var(--primary));
   }
 
   /* Enhanced focus states */
   *:focus-visible {
-    outline: 2px solid hsl(var(--gold));
+    outline: 2px solid hsl(var(--primary));
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -224,11 +220,11 @@
   }
 
   .badge-gold {
-    @apply bg-amber-500 text-white;
+    @apply bg-primary text-white;
   }
 
   .badge-gold-soft {
-    @apply bg-amber-500/10 text-amber-600 border border-amber-500/20 backdrop-blur-sm;
+    @apply bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm;
   }
 
   .card-premium {
@@ -236,7 +232,7 @@
   }
 
   .card-premium:hover {
-    @apply bg-card border-amber-500/50 shadow-elegant;
+    @apply bg-card border-primary/50 shadow-elegant;
   }
 
   .btn {
@@ -244,11 +240,11 @@
   }
 
   .btn-gold {
-    @apply btn bg-amber-500 text-white hover:bg-amber-500/90;
+    @apply btn bg-primary text-white hover:bg-primary/90;
   }
 
   .btn-outline {
-    @apply btn bg-transparent border-2 border-white/20 text-white hover:border-amber-400 hover:bg-amber-500/5;
+    @apply btn bg-transparent border-2 border-white/20 text-white hover:border-primary hover:bg-primary/5;
   }
 }
 
@@ -271,7 +267,7 @@
 
   /* Skip to main content — accessibility + SEO */
   .skip-to-content {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-amber-500 focus:text-white focus:rounded-lg focus:font-semibold;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:font-semibold;
   }
 
   /* Text balance for headings */
@@ -353,7 +349,7 @@
 
   /* Selection Styles */
   ::selection {
-    background: hsl(var(--gold) / 0.3);
+    background: hsl(var(--primary) / 0.3);
     color: hsl(var(--foreground));
   }
 }

@@ -32,11 +32,11 @@ export const DesignSystemProvider: React.FC<{ children: React.ReactNode; default
   
   // Load theme from localStorage on mount (but prioritize defaultTheme for now)
   useEffect(() => {
-    const savedTheme = localStorage.getItem('design-theme') as ThemeScheme;
+    const savedTheme = localStorage.getItem('lux-va-design-tokens') as ThemeScheme;
     // Temporarily force default theme to ensure color scheme change takes effect
     if (savedTheme && colorSchemes[savedTheme] && savedTheme !== defaultTheme) {
       // Clear old theme and set to new default
-      localStorage.removeItem('design-theme');
+      localStorage.removeItem('lux-va-design-tokens');
       setThemeState(defaultTheme);
     } else if (savedTheme && colorSchemes[savedTheme]) {
       setThemeState(savedTheme);
@@ -45,7 +45,7 @@ export const DesignSystemProvider: React.FC<{ children: React.ReactNode; default
 
   const setTheme = (newTheme: ThemeScheme) => {
     setThemeState(newTheme);
-    localStorage.setItem('design-theme', newTheme);
+    localStorage.setItem('lux-va-design-tokens', newTheme);
     
     // Update CSS custom properties
     const root = document.documentElement;

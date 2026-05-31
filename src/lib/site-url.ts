@@ -5,12 +5,11 @@
 export const isProduction = process.env.NODE_ENV === "production";
 
 // Force correct production domain - update this if domain changes
-const PRODUCTION_SITE_URL = "https://www.don-webdesign.com";
+const PRODUCTION_SITE_URL = "https://don-social.com";
 const DEFAULT_SITE_URL = isProduction ? PRODUCTION_SITE_URL : "http://localhost:3000";
 
-// Get env var but validate it doesn't contain old/wrong domains
 const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-const isValidEnvUrl = envUrl && !envUrl.includes("don-va.com");
+const isValidEnvUrl = envUrl && envUrl.startsWith("https://");
 
 export const SITE_URL = (isValidEnvUrl ? envUrl : DEFAULT_SITE_URL) as string;
 

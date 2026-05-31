@@ -91,9 +91,9 @@ export default function BookMeetingClient() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/10 to-background relative overflow-hidden">
       {/* Background blobs — matches Hero/Contact gold glow */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[hsl(45,100%,50%)]/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[hsl(45,100%,50%)]/4 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[hsl(45,100%,50%)]/[0.02] rounded-full blur-[200px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/4 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/[0.02] rounded-full blur-[200px] pointer-events-none" />
 
       <Navbar />
 
@@ -106,7 +106,7 @@ export default function BookMeetingClient() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/20 text-[hsl(45,100%,40%)] dark:text-[hsl(45,100%,60%)] text-xs font-semibold rounded-full mb-4 tracking-wide uppercase">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 text-primary text-xs font-semibold rounded-full mb-4 tracking-wide uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             {c.badge}
           </span>
@@ -132,31 +132,31 @@ export default function BookMeetingClient() {
               {c.stats.map(({ value, label }, i) => (
                 <motion.div
                   key={label}
-                  className="text-center p-4 bg-card border border-border/50 rounded-xl hover:border-[hsl(45,100%,50%)]/40 hover:shadow-lg transition-all duration-300 group cursor-default"
+                  className="text-center p-4 bg-card border border-border/50 rounded-xl hover:border-primary/40 hover:shadow-lg transition-all duration-300 group cursor-default"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.15 + i * 0.1 }}
                 >
-                  <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/20 flex items-center justify-center group-hover:bg-[hsl(45,100%,50%)]/20 transition-colors">
-                    <Users className="w-4 h-4 text-[hsl(45,100%,50%)]" />
+                  <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Users className="w-4 h-4 text-primary" />
                   </div>
-                  <div className="text-xl font-bold text-foreground group-hover:text-[hsl(45,100%,40%)] dark:group-hover:text-[hsl(45,100%,60%)] transition-colors">{value}</div>
+                  <div className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{value}</div>
                   <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
                 </motion.div>
               ))}
             </div>
 
             {/* What to Expect */}
-            <div className="p-5 sm:p-6 bg-card border border-border/50 rounded-xl space-y-4 hover:border-[hsl(45,100%,50%)]/20 transition-colors duration-300">
+            <div className="p-5 sm:p-6 bg-card border border-border/50 rounded-xl space-y-4 hover:border-primary/20 transition-colors duration-300">
               <h3 className="font-bold text-foreground text-base flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[hsl(45,100%,50%)]" />
+                <Calendar className="w-4 h-4 text-primary" />
                 {c.whatTitle}
               </h3>
               <div className="space-y-4">
                 {c.items.map(({ icon: Icon, title, desc }) => (
                   <div key={title} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/20 flex items-center justify-center">
-                      <Icon className="w-4 h-4 text-[hsl(45,100%,50%)]" />
+                    <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                      <Icon className="w-4 h-4 text-primary" />
                     </div>
                     <div>
                       <div className="font-semibold text-sm text-foreground">{title}</div>
@@ -168,13 +168,13 @@ export default function BookMeetingClient() {
             </div>
 
             {/* We'll Discuss */}
-            <div className="p-5 sm:p-6 bg-[hsl(45,100%,50%)]/5 border border-[hsl(45,100%,50%)]/20 rounded-xl space-y-3">
+            <div className="p-5 sm:p-6 bg-primary/5 border border-primary/20 rounded-xl space-y-3">
               <h3 className="font-bold text-foreground text-base">{c.discussTitle}</h3>
               <ul className="space-y-2.5">
                 {c.discuss.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/20 flex items-center justify-center mt-0.5">
-                      <CheckCircle2 className="w-3 h-3 text-[hsl(45,100%,50%)]" />
+                    <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mt-0.5">
+                      <CheckCircle2 className="w-3 h-3 text-primary" />
                     </div>
                     <span className="text-sm text-muted-foreground leading-relaxed">{item}</span>
                   </li>
@@ -184,7 +184,7 @@ export default function BookMeetingClient() {
 
             {/* Security note */}
             <div className="flex items-center gap-2 text-xs text-muted-foreground p-3 bg-muted/30 rounded-lg">
-              <Shield className="w-4 h-4 text-[hsl(45,100%,50%)] flex-shrink-0" />
+              <Shield className="w-4 h-4 text-primary flex-shrink-0" />
               <span>{c.secure}</span>
             </div>
           </motion.div>
@@ -198,9 +198,9 @@ export default function BookMeetingClient() {
           >
             <div className="lg:sticky lg:top-28">
               {/* Embed card — gold border accent matching Hero image card */}
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[hsl(45,100%,50%)]/30 shadow-[0_30px_80px_-20px_hsl(45,100%,50%/0.2)] bg-card">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_30px_80px_-20px_hsl(var(--primary)/0.2)] bg-card">
                 {/* Top shimmer bar */}
-                <div className="h-1 w-full bg-gradient-to-r from-[hsl(45,100%,50%)] via-[hsl(30,100%,45%)] to-[hsl(45,100%,50%)]" />
+                <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary" />
                 <div className="p-2">
                   <iframe
                     src="https://calendly.com/d/cyhx-wdw-b57?embed_domain=don-webdesign.com&embed_type=Inline"
@@ -210,9 +210,9 @@ export default function BookMeetingClient() {
                   />
                 </div>
               </div>
-              <div className="mt-4 p-4 bg-[hsl(45,100%,50%)]/5 border border-[hsl(45,100%,50%)]/20 rounded-xl text-center">
+              <div className="mt-4 p-4 bg-primary/5 border border-primary/20 rounded-xl text-center">
                 <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
-                  <Shield className="w-4 h-4 text-[hsl(45,100%,50%)]" />
+                  <Shield className="w-4 h-4 text-primary" />
                   <span className="font-semibold text-foreground">{c.secure}</span>
                 </p>
               </div>
@@ -228,7 +228,7 @@ export default function BookMeetingClient() {
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <div className="text-left mb-10">
-            <span className="inline-block px-4 py-2 bg-[hsl(45,100%,50%)] text-[hsl(30,85%,10%)] text-sm font-bold rounded-full mb-4 shadow-md">
+            <span className="inline-block px-4 py-2 bg-primary text-primary-foreground text-sm font-bold rounded-full mb-4 shadow-md">
               {c.testimonialsTitle}
             </span>
             <p className="text-muted-foreground">{c.testimonialsSubtitle}</p>
@@ -240,17 +240,17 @@ export default function BookMeetingClient() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 + idx * 0.1 }}
-                className="bg-card border border-border/50 rounded-xl p-6 hover:border-[hsl(45,100%,50%)]/40 hover:shadow-lg transition-all duration-300 group"
+                className="bg-card border border-border/50 rounded-xl p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-[hsl(45,100%,50%)] fill-[hsl(45,100%,50%)]" />
+                    <Star key={i} className="w-4 h-4 text-primary fill-primary" />
                   ))}
                 </div>
                 <p className="text-sm text-muted-foreground mb-5 leading-relaxed">&ldquo;{t.text}&rdquo;</p>
                 <div className="flex items-center gap-3 pt-4 border-t border-border/30">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[hsl(45,100%,50%)]/40 to-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/30 flex items-center justify-center flex-shrink-0">
-                    <span className="text-[hsl(45,100%,40%)] dark:text-[hsl(45,100%,60%)] font-bold text-xs">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/40 to-primary/10 border border-primary/30 flex items-center justify-center flex-shrink-0">
+                    <span className="text-primary font-bold text-xs">
                       {t.name.split(" ").map((n) => n[0]).join("")}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export default function BookMeetingClient() {
                     <div className="font-semibold text-sm text-foreground">{t.name}</div>
                     <div className="text-xs text-muted-foreground">{t.role}</div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[hsl(45,100%,50%)]/50 ml-auto" />
+                  <ArrowRight className="w-4 h-4 text-primary/50 ml-auto" />
                 </div>
               </motion.div>
             ))}

@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { useRef, useEffect, useState, useMemo } from "react";
-import { ArrowRight, Calendar, Sparkles, Search, TrendingUp, Award, Loader2, CheckCircle } from "lucide-react";
+import { ArrowRight, Sparkles, TrendingUp, Users, Award, Loader2, CheckCircle } from "lucide-react";
 import { fetchHero, HeroData } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -42,20 +42,20 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
   // Fallback — no hardcoded stats, only text content
   const fallbackData = useMemo(() => isGe
     ? {
-        title: "don-webdesign: Websites that Convert",
-        subtitle: "Moderne Webdesign- und Entwicklungslösungen mit Fokus auf Geschwindigkeit, UX und Conversions. Von der Strategie bis zum Launch – alles individuell auf Ihre Marke zugeschnitten.",
-        tagline: "Vertraut von 500+ Unternehmen weltweit",
+        title: "Grow Your Brand on: Instagram, TikTok & LinkedIn",
+        subtitle: "Full-Service Social Media Management: Inhalte, Community, Analytics – alles für Sie erledigt.",
+        tagline: "Vertraut von 200+ wachsenden Marken",
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=900&fit=crop&q=80",
-        ctaPrimary: "Kostenlose Beratung buchen",
-        urgency: "Kostenloses umfassendes SEO-Audit inklusive",
+        ctaPrimary: "Kostenloses Strategiegespräch buchen (15 Min)",
+        urgency: "Begrenzte Plätze diese Woche verfügbar",
       }
     : {
-        title: "don-webdesign: Websites that Convert",
-        subtitle: "Modern web design and development focused on speed, UX, and conversions. From strategy to launch — all tailored to your brand.",
-        tagline: "Trusted by 500+ Businesses Worldwide",
+        title: "Grow Your Brand on: Instagram, TikTok & LinkedIn",
+        subtitle: "Full-service social media management: content, community, analytics — all handled for you.",
+        tagline: "Trusted by 200+ Growing Brands",
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=900&fit=crop&q=80",
-        ctaPrimary: "Book Free Consult",
-        urgency: "Free comprehensive SEO audit included",
+        ctaPrimary: "Book Free Strategy Call (15 min)",
+        urgency: "Limited slots available this week",
       }, [isGe]);
 
   const [heroData, setHeroData] = useState<HeroData | null>(initialData ?? null);
@@ -91,15 +91,14 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
   const ctaPrimary = heroData?.ctaPrimary || fallbackData.ctaPrimary;
   const urgency = heroData?.urgency || fallbackData.urgency;
 
-  // Build stats array from flat API fields — only include items that have a value
+  // Always show stats — use API values if available, else fallback to social media defaults
   const statsItems = [
-    { icon: Search,    value: heroData?.statsClients,      label: heroData?.statsClientsLabel },
-    { icon: TrendingUp, value: heroData?.statsProjects,    label: heroData?.statsProjectsLabel },
-    { icon: Award,     value: heroData?.statsRating,       label: heroData?.statsRatingLabel },
-    { icon: CheckCircle, value: heroData?.statsSatisfaction, label: heroData?.statsSatisfactionLabel },
-  ].filter(s => !!s.value);
+    { icon: Users,      value: heroData?.statsClients      || "2M+",  label: heroData?.statsClientsLabel      || "Followers Grown" },
+    { icon: TrendingUp, value: heroData?.statsProjects     || "4.2%", label: heroData?.statsProjectsLabel     || "Avg Engagement" },
+    { icon: Award,      value: heroData?.statsRating       || "6+",   label: heroData?.statsRatingLabel       || "Platforms" },
+  ];
 
-  const hasStats = statsItems.length > 0;
+  const hasStats = true;
   return (
     <motion.section
       ref={ref}
@@ -143,7 +142,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                 stiffness: 120,
                 damping: 20
               }}
-              className="inline-block mb-3 sm:mb-4 md:mb-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[hsl(45,100%,50%)]/10 border border-[hsl(45,100%,50%)]/30 rounded-full text-[hsl(45,100%,50%)] text-xs sm:text-sm font-semibold hover:bg-[hsl(45,100%,50%)]/20 hover:scale-105 transition-all duration-300 cursor-default"
+              className="inline-block mb-3 sm:mb-4 md:mb-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-primary/10 border border-primary/30 rounded-full text-primary text-xs sm:text-sm font-semibold hover:bg-primary/20 hover:scale-105 transition-all duration-300 cursor-default"
             >
               <motion.span
                 animate={{
@@ -154,7 +153,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                   repeat: Infinity,
                   ease: "linear"
                 }}
-                className="bg-gradient-to-r from-[hsl(45,100%,50%)] via-[hsl(30,100%,45%)] to-[hsl(45,100%,50%)] bg-[length:200%_100%] bg-clip-text text-transparent"
+                className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] bg-clip-text text-transparent"
               >
                 {tagline}
               </motion.span>
@@ -165,10 +164,10 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
               {title?.includes(':') ? (
                 <>
                   <span className="text-foreground">{title.split(':')[0]}:</span>
-                  <span className="bg-gradient-to-r from-[hsl(45,100%,50%)] to-[hsl(30,100%,45%)] bg-clip-text text-transparent">{title.split(':')[1]}</span>
+                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{title.split(':')[1]}</span>
                 </>
               ) : (
-                <span className="bg-gradient-to-r from-[hsl(45,100%,50%)] to-[hsl(30,100%,45%)] bg-clip-text text-transparent">{title}</span>
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{title}</span>
               )}
             </h1>
 
@@ -187,7 +186,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
               <Button
                 size="lg"
                 onClick={() => router.push(localizedPath((currentLang === "ge" ? "ge" : "en") as SiteLocale, siteConfig.routes.bookMeeting))}
-                className="group relative w-full sm:w-auto text-sm sm:text-base md:text-lg px-8 sm:px-10 md:px-12 py-5 sm:py-6 md:py-7 h-auto font-bold bg-[hsl(45,100%,50%)] text-[hsl(30,85%,10%)] hover:bg-[hsl(45,100%,45%)] transform hover:scale-[1.06] hover:-translate-y-2 transition-all duration-400 cursor-pointer overflow-hidden rounded-xl border-2 border-transparent hover:border-[hsl(45,100%,50%)]/50 shadow-lg shadow-[hsl(45,100%,50%)]/30"
+                className="group relative w-full sm:w-auto text-sm sm:text-base md:text-lg px-8 sm:px-10 md:px-12 py-5 sm:py-6 md:py-7 h-auto font-bold bg-primary text-primary-foreground hover:bg-primary/90 transform hover:scale-[1.06] hover:-translate-y-2 transition-all duration-400 cursor-pointer overflow-hidden rounded-xl border-2 border-transparent hover:border-primary/50 shadow-lg shadow-primary/30"
               >
                 {/* Gold shimmer effect */}
                 <motion.div
@@ -216,9 +215,9 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
-                className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-white/70"
+                className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-muted-foreground"
               >
-                <CheckCircle className="w-4 h-4 text-[hsl(45,100%,55%)]" aria-hidden="true" />
+                <CheckCircle className="w-4 h-4 text-primary" aria-hidden="true" />
                 <span className="font-medium">{urgency}</span>
               </motion.div>
             </motion.div>
@@ -249,7 +248,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="bg-[hsl(45,100%,55%)] text-[#3D2817] px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border-2 border-[#5C3D2A] flex items-center gap-1.5 sm:gap-2"
+                className="bg-primary text-primary-foreground px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border-2 border-background flex items-center gap-1.5 sm:gap-2"
               >
                 <Award className="w-3 h-3 sm:w-4 sm:h-4" aria-hidden="true" />
                 <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">{isGe ? "Top Bewertet" : "Top Rated"}</span>
@@ -258,7 +257,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
 
             {/* 3D tilt container */}
             <motion.div
-              className="relative rounded-xl md:rounded-2xl overflow-hidden border-2 border-[hsl(45,100%,55%)]/30 group shadow-[0_30px_120px_-30px_hsl(45,100%,55%/0.45)]"
+              className="relative rounded-xl md:rounded-2xl overflow-hidden border-2 border-primary/30 group shadow-[0_30px_120px_-30px_hsl(var(--primary)/0.45)]"
               whileHover={{ rotateX: -6, rotateY: 10 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
@@ -279,19 +278,19 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
 
               {/* Gold gradient veil */}
               <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-[hsl(45,100%,55%/0.15)] via-transparent to-[hsl(45,100%,55%/0.15)]"
+                className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-primary/15"
                 style={{ transform: "translateZ(30px)" }}
               />
 
               {/* Concentric rings for depth */}
               <motion.div
-                className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-gradient-to-br from-[hsl(45,100%,55%/0.25)] to-[hsl(30,100%,45%/0.25)] blur-3xl"
+                className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-gradient-to-br from-primary/25 to-accent/25 blur-3xl"
                 style={{ transform: "translateZ(60px)" }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div
-                className="absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-gradient-to-tr from-[hsl(30,100%,45%/0.2)] to-[hsl(45,100%,55%/0.2)] blur-3xl"
+                className="absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-gradient-to-tr from-accent/20 to-primary/20 blur-3xl"
                 style={{ transform: "translateZ(40px)" }}
                 animate={{ scale: [1, 1.08, 1] }}
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
@@ -303,7 +302,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 1 }}
-                  className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:bottom-6 md:left-6 md:right-6 backdrop-blur-xl bg-gradient-to-br from-[#2A1B0E] via-[#3D2817] to-[#4A3320] border border-[hsl(45,100%,55%)]/50 rounded-xl p-4 sm:p-5 shadow-2xl"
+                  className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:bottom-6 md:left-6 md:right-6 backdrop-blur-xl bg-card/95 border border-primary/30 rounded-xl p-4 sm:p-5 shadow-2xl"
                   style={{ transform: "translateZ(80px)" }}
                 >
                   <div className={`grid gap-3 sm:gap-4 md:gap-6`} style={{ gridTemplateColumns: `repeat(${statsItems.length}, 1fr)` }}>
@@ -320,9 +319,9 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
                           animate={{ y: [-3, 3, -3] }}
                           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
                         >
-                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 text-[hsl(45,100%,55%)]" aria-hidden="true" />
-                          <div className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-white">{value}</div>
-                          <div className="text-[9px] sm:text-[10px] md:text-xs text-white/70 font-medium">{label}</div>
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 text-primary" aria-hidden="true" />
+                          <div className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{value}</div>
+                          <div className="text-[9px] sm:text-[10px] md:text-xs text-muted-foreground font-medium">{label}</div>
                         </motion.div>
                       </motion.div>
                     ))}
@@ -333,7 +332,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
 
             {/* Animated decorative elements */}
             <motion.div
-              className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-[hsl(45,100%,55%)]/20 rounded-full blur-3xl"
+              className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-primary/20 rounded-full blur-3xl"
               animate={{
                 scale: [1, 1.3, 1],
                 opacity: [0.2, 0.5, 0.2]
@@ -346,7 +345,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
               aria-hidden="true"
             />
             <motion.div
-              className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-[hsl(45,100%,55%)]/10 rounded-full blur-3xl"
+              className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-primary/10 rounded-full blur-3xl"
               animate={{
                 scale: [1, 1.4, 1],
                 opacity: [0.1, 0.3, 0.1]
@@ -360,7 +359,7 @@ export const Hero = ({ initialData }: { initialData?: HeroData | null }) => {
               aria-hidden="true"
             />
             <motion.div
-              className="absolute top-1/2 -left-4 w-12 h-12 sm:w-16 sm:h-16 bg-[hsl(45,100%,55%)]/20 rounded-full blur-2xl"
+              className="absolute top-1/2 -left-4 w-12 h-12 sm:w-16 sm:h-16 bg-accent/20 rounded-full blur-2xl"
               animate={{
                 x: [-10, 10, -10],
                 scale: [1, 1.2, 1],

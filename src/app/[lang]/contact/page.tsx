@@ -14,23 +14,20 @@ export async function generateMetadata({
   const { lang: raw } = await params;
   const seg = publicLocalePathSegment(raw);
   const isDE = seg === "de";
-  const title = isDE ? "Kontakt — Webdesign Agentur" : "Contact — Web Design Agency";
+  const title = isDE ? "Kontakt — Social Media Agentur | don-social" : "Contact — Social Media Management Agency | don-social";
   const description = isDE
-    ? "Kontaktieren Sie don-webdesign für eine kostenlose Beratung zu Webdesign, Webentwicklung und Website-Projekten."
-    : "Contact don-webdesign for a free consultation about web design, web development, and website projects.";
+    ? "Kontaktieren Sie don-social für eine kostenlose Beratung zu Social Media Management, Instagram-Wachstum, TikTok und LinkedIn-Marketing."
+    : "Contact don-social for a free consultation about social media management, Instagram growth, TikTok, and LinkedIn marketing.";
   const { languages } = hreflangAlternates("contact");
   const canonical = absoluteUrl(`/${seg}/contact`);
 
   return {
-    title: { absolute: `${title} | don-webdesign` },
+    title: { absolute: `${title}` },
     description,
     keywords: isDE
-      ? ["kontakt don-webdesign", "webdesign anfrage", "webentwicklung beratung", "website projekt"]
-      : ["contact don-webdesign", "web design inquiry", "web development consultation", "website agency contact"],
-    alternates: {
-      canonical,
-      languages,
-    },
+      ? ["don-social Kontakt", "Social Media Agentur Kontakt", "Instagram Wachstum", "TikTok Management", "Social Media Beratung"]
+      : ["contact don-social", "social media agency contact", "instagram growth inquiry", "tiktok management", "social media consultation"],
+    alternates: { canonical, languages },
     openGraph: {
       title,
       description,
@@ -38,14 +35,14 @@ export async function generateMetadata({
       type: "website",
       locale: isDE ? "de_DE" : "en_US",
       alternateLocale: isDE ? "en_US" : "de_DE",
-      siteName: "don-webdesign",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "don-webdesign Web Design Agency" }],
+      siteName: "don-social",
+      images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: "don-social — Social Media Management Agency" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-image.jpg")],
+      images: [absoluteUrl("/opengraph-image")],
     },
     robots: { index: true, follow: true },
   };

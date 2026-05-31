@@ -25,41 +25,39 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1433" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f1a" },
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "don-webdesign - Premium Web Design Services | Save 70% on Development",
-    template: "%s | don-webdesign",
+    default: "don-social — Social Media Management Agency | Instagram, TikTok & LinkedIn",
+    template: "%s | don-social",
   },
   description:
-    "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction. Book your free consultation today.",
+    "Full-service social media management: content creation, community management, analytics & paid ads — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn. Book a free strategy call today.",
   keywords: [
-    "web design agency",
-    "web development",
-    "premium websites",
-    "website design services",
-    "modern web design",
-    "responsive design",
-    "ecommerce website",
-    "custom web development",
-    "UI/UX design",
-    "website redesign",
-    "webdesign agentur",
-    "website erstellen",
-    "professionelle websites",
-    "wordpress design",
-    "nextjs development",
-    "react websites",
-    "conversion optimization",
-    "don-webdesign",
+    "social media management",
+    "social media agency",
+    "grow social media accounts",
+    "instagram growth",
+    "tiktok management",
+    "linkedin marketing",
+    "content creation agency",
+    "community management",
+    "social media strategy",
+    "brand growth",
+    "social media marketing",
+    "influencer partnerships",
+    "paid social advertising",
+    "engagement rate",
+    "follower growth",
+    "don-social",
   ],
-  authors: [{ name: "don-webdesign", url: SITE_URL }],
-  creator: "don-webdesign",
-  publisher: "don-webdesign",
+  authors: [{ name: "don-social", url: SITE_URL }],
+  creator: "don-social",
+  publisher: "don-social",
   formatDetection: {
     email: false,
     address: false,
@@ -81,20 +79,20 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "don-webdesign",
-    title: "don-webdesign - Premium Web Design Services | Save 70% on Development",
+    siteName: "don-social",
+    title: "don-social — Social Media Management Agency | Instagram, TikTok & LinkedIn",
     description:
-      "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction.",
+      "Full-service social media management: content creation, community management, analytics & paid ads — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn.",
     url: absoluteUrl("/en"),
     locale: "en_US",
     alternateLocale: ["de_DE"],
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "don-webdesign — Premium Web Design Services" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "don-social — Social Media Management Agency" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "don-webdesign - Premium Web Design Services | Save 70% on Development",
+    title: "don-social — Social Media Management Agency | Instagram, TikTok & LinkedIn",
     description:
-      "Save 70% on web development with premium web design services. Modern websites that convert. Native quality, guaranteed satisfaction.",
+      "Full-service social media management: content creation, community management, analytics & paid ads — all handled for you. Grow your brand on Instagram, TikTok & LinkedIn.",
     images: [absoluteUrl("/opengraph-image")],
   },
   // Per-page alternates are set in each route's generateMetadata.
@@ -104,112 +102,76 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "don-webdesign",
+  name: "don-social",
   url: SITE_URL,
   logo: absoluteUrl("/opengraph-image"),
   description:
-    "Premium web design agency specializing in modern websites, web development, UI/UX design, and digital solutions for businesses worldwide.",
+    "Full-service social media management agency helping brands grow on Instagram, TikTok & LinkedIn through content creation, community management, analytics and paid advertising.",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
     availableLanguage: ["English", "German"],
   },
-  areaServed: [
-    { "@type": "Country", name: "Germany" },
-    { "@type": "Country", name: "Austria" },
-    { "@type": "Country", name: "Switzerland" },
-    { "@type": "Place", name: "Worldwide" },
+  areaServed: { "@type": "Place", name: "Worldwide" },
+  sameAs: [
+    "https://linkedin.com/company/don-social",
+    "https://twitter.com/don_social",
+    "https://instagram.com/don.social",
+    "https://tiktok.com/@don.social",
   ],
-  sameAs: ["https://linkedin.com/company/don-webdesign", "https://twitter.com/don-webdesign", "https://instagram.com/don-webdesign"],
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "don-webdesign",
+  name: "don-social",
   url: SITE_URL,
   inLanguage: ["en-US", "de-DE"],
-  publisher: { "@type": "Organization", name: "don-webdesign" },
+  publisher: { "@type": "Organization", name: "don-social" },
 };
 
-// Service schema for web design services
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: "Web Design Services",
+  serviceType: "Social Media Management",
   provider: {
     "@type": "Organization",
-    name: "don-webdesign",
+    name: "don-social",
     url: SITE_URL,
   },
-  areaServed: [
-    { "@type": "Country", name: "Germany" },
-    { "@type": "Country", name: "Austria" },
-    { "@type": "Country", name: "Switzerland" },
-    { "@type": "Place", name: "Worldwide" },
-  ],
+  areaServed: { "@type": "Place", name: "Worldwide" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Web Design Services",
+    name: "Social Media Management Services",
     itemListElement: [
       {
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Custom Website Design",
-          description: "Modern, responsive websites tailored to your brand",
-        },
+        itemOffered: { "@type": "Service", name: "Instagram Growth", description: "Content creation, community management and analytics for Instagram" },
       },
       {
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "E-Commerce Development",
-          description: "High-converting online stores with seamless checkout",
-        },
+        itemOffered: { "@type": "Service", name: "TikTok Management", description: "Reels, short-form video content and TikTok growth strategy" },
       },
       {
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "UI/UX Design",
-          description: "User-centered interface design for web and mobile",
-        },
+        itemOffered: { "@type": "Service", name: "LinkedIn Marketing", description: "B2B content strategy and LinkedIn audience growth" },
       },
       {
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Website Redesign",
-          description: "Transform your existing site into a conversion machine",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Website Maintenance",
-          description: "Ongoing support and optimization for peak performance",
-        },
+        itemOffered: { "@type": "Service", name: "Paid Social Advertising", description: "Campaign setup and budget optimization across Meta, TikTok and LinkedIn Ads" },
       },
     ],
   },
 };
 
-// LocalBusiness schema for Web Design Agency
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "don-webdesign",
+  name: "don-social",
   url: SITE_URL,
   logo: absoluteUrl("/opengraph-image"),
   image: absoluteUrl("/opengraph-image"),
-  description: "Premium web design agency specializing in modern websites, UI/UX design, and digital solutions for businesses",
-  sameAs: [
-    "https://linkedin.com/company/don-webdesign",
-    "https://twitter.com/don-webdesign",
-    "https://instagram.com/don-webdesign",
-  ],
+  description: "Full-service social media management agency helping brands grow on Instagram, TikTok & LinkedIn",
   priceRange: "€€",
   openingHoursSpecification: [
     {
@@ -276,11 +238,12 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
-        <DesignSystemProvider defaultTheme="gold">
+        <DesignSystemProvider defaultTheme="purple">
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem
+            storageKey="don-social-theme"
             disableTransitionOnChange
           >
             {children}

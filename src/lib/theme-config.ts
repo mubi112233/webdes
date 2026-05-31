@@ -90,29 +90,29 @@ export const colorSchemes: Record<string, ColorScheme> = {
     }
   },
   
-  // Purple Theme (Alternative)
+  // Purple+Blue Theme (matching social media)
   purple: {
-    name: "Purple Modern",
+    name: "Purple Blue SMM",
     colors: {
-      primary: "270 100% 60%",           // Bright purple
-      primaryDark: "270 100% 50%",       // Darker purple
-      primaryLight: "270 100% 70%",      // Lighter purple
+      primary: "265 80% 55%",           // Vibrant purple
+      primaryDark: "265 80% 45%",        // Darker purple
+      primaryLight: "265 80% 65%",       // Lighter purple
       
-      accent: "270 100% 65%",           // Purple accent
-      accentDark: "270 85% 35%",        // Dark purple accent
-      accentLight: "270 100% 75%",      // Light purple accent
+      accent: "265 80% 55%",            // Purple accent
+      accentDark: "230 30% 12%",         // Deep blue-dark
+      accentLight: "265 80% 65%",        // Light purple accent
       
-      background: "0 0% 100%",          // White background
-      card: "0 0% 100%",               // White cards
+      background: "228 33% 99%",         // Near-white blue tint
+      card: "0 0% 100%",                // White cards
       
-      foreground: "0 0% 0%",            // Black text
-      muted: "270 13% 97%",             // Light muted
+      foreground: "233 25% 12%",         // Dark blue-grey text
+      muted: "228 30% 97%",              // Light muted
       
-      border: "270 13% 86%",             // Light borders
+      border: "228 20% 86%",             // Light borders
       
       destructive: "0 84.2% 60.2%",     // Red for errors
       success: "142 76% 36%",           // Green for success
-      warning: "45 93% 58%",             // Orange for warnings
+      warning: "45 93% 58%",             // Yellow for warnings
     }
   },
   
@@ -144,7 +144,7 @@ export const colorSchemes: Record<string, ColorScheme> = {
 };
 
 // Current active theme - CHANGE THIS TO SWITCH THEMES
-export const currentTheme = "blue"; // Options: "blue", "gold", "purple", "green"
+export const currentTheme = "purple"; // Options: "blue", "gold", "purple", "green"
 
 // Get current theme colors
 export const theme = colorSchemes[currentTheme].colors;

@@ -99,7 +99,7 @@ export const Blog = ({ initialPosts }: { initialPosts?: BlogPost[] }) => {
       >
         <div className={`container mx-auto ${SPACING.container}`}>
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[hsl(270,80%,75%)]" />
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div>
         </div>
       </motion.section>
